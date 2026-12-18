@@ -1,0 +1,90 @@
+Group gRaw
+Group gStatus "Статус пристроїв"
+Group gHistory
+Group gAlert
+Group:Number:AVG gRSSI "RSSI усіх пристроїв"
+Group:Number:AVG gSNR "SNR усіх пристроїв"
+Group:Number:AVG gSF "SF усіх пристроїв"
+
+String Alert_Last "Остання тривога [%s]"
+String Gateway_Status "Шлюз [%s]" { channel="mqtt:topic:local:gateway:status" }
+
+// Датчик клімату (a84041000000e001)
+String Env_Raw "Датчик клімату: нормалізовані дані [%s]" (gRaw) { channel="mqtt:topic:local:env:uplink" }
+String Env_Status "Датчик клімату [%s]" (gStatus) { channel="mqtt:topic:local:env:status" }
+String Env_ADR "Остання команда ADR [%s]" { channel="mqtt:topic:local:env:adr" }
+String Env_Down "Останній downlink [%s]" { channel="mqtt:topic:local:env:down" }
+String Env_Alert "Тривога [%s]" (gAlert)
+Location Env_Location "Координати [%s]"
+Number Env_RSSI "Датчик клімату: RSSI [%.0f dBm]" (gHistory, gRSSI)
+Number Env_SNR "Датчик клімату: SNR [%.1f dB]" (gHistory, gSNR)
+Number Env_SF "Датчик клімату: Spreading Factor [SF%.0f]" (gHistory, gSF)
+Number Env_DR "Data Rate [DR%.0f]" (gHistory)
+Number Env_TxPower "Потужність TX [%.0f dBm]"
+Number Env_Airtime "Час в ефірі [%.1f мс]"
+Number Env_Battery "Батарея [%.2f В]" (gHistory)
+Number Env_FCnt "Номер кадру [%.0f]"
+String Env_Time "Час (UTC) [%s]"
+Number Env_Temperature "Температура [%.1f °C]" (gHistory)
+Number Env_Humidity "Вологість [%.1f %%]" (gHistory)
+
+// GPS-трекер (a84041000000e002)
+String Gps_Raw "GPS-трекер: нормалізовані дані [%s]" (gRaw) { channel="mqtt:topic:local:gps:uplink" }
+String Gps_Status "GPS-трекер [%s]" (gStatus) { channel="mqtt:topic:local:gps:status" }
+String Gps_ADR "Остання команда ADR [%s]" { channel="mqtt:topic:local:gps:adr" }
+String Gps_Down "Останній downlink [%s]" { channel="mqtt:topic:local:gps:down" }
+String Gps_Alert "Тривога [%s]" (gAlert)
+Location Gps_Location "Координати [%s]"
+Number Gps_RSSI "GPS-трекер: RSSI [%.0f dBm]" (gHistory, gRSSI)
+Number Gps_SNR "GPS-трекер: SNR [%.1f dB]" (gHistory, gSNR)
+Number Gps_SF "GPS-трекер: Spreading Factor [SF%.0f]" (gHistory, gSF)
+Number Gps_DR "Data Rate [DR%.0f]" (gHistory)
+Number Gps_TxPower "Потужність TX [%.0f dBm]"
+Number Gps_Airtime "Час в ефірі [%.1f мс]"
+Number Gps_Battery "Батарея [%.2f В]" (gHistory)
+Number Gps_FCnt "Номер кадру [%.0f]"
+String Gps_Time "Час (UTC) [%s]"
+Number Gps_Speed "Швидкість [%.0f км/год]" (gHistory)
+
+// Лічильник води (a84041000000e003)
+String Water_Raw "Лічильник води: нормалізовані дані [%s]" (gRaw) { channel="mqtt:topic:local:water:uplink" }
+String Water_Status "Лічильник води [%s]" (gStatus) { channel="mqtt:topic:local:water:status" }
+String Water_ADR "Остання команда ADR [%s]" { channel="mqtt:topic:local:water:adr" }
+String Water_Down "Останній downlink [%s]" { channel="mqtt:topic:local:water:down" }
+String Water_Alert "Тривога [%s]" (gAlert)
+Location Water_Location "Координати [%s]"
+Number Water_RSSI "Лічильник води: RSSI [%.0f dBm]" (gHistory, gRSSI)
+Number Water_SNR "Лічильник води: SNR [%.1f dB]" (gHistory, gSNR)
+Number Water_SF "Лічильник води: Spreading Factor [SF%.0f]" (gHistory, gSF)
+Number Water_DR "Data Rate [DR%.0f]" (gHistory)
+Number Water_TxPower "Потужність TX [%.0f dBm]"
+Number Water_Airtime "Час в ефірі [%.1f мс]"
+Number Water_Battery "Батарея [%.2f В]" (gHistory)
+Number Water_FCnt "Номер кадру [%.0f]"
+String Water_Time "Час (UTC) [%s]"
+Number Water_Volume "Об'єм води [%.3f м³]" (gHistory)
+Switch Water_Leak "Протікання [%s]"
+
+// Датчик ґрунту (a84041000000e004)
+String Soil_Raw "Датчик ґрунту: нормалізовані дані [%s]" (gRaw) { channel="mqtt:topic:local:soil:uplink" }
+String Soil_Status "Датчик ґрунту [%s]" (gStatus) { channel="mqtt:topic:local:soil:status" }
+String Soil_ADR "Остання команда ADR [%s]" { channel="mqtt:topic:local:soil:adr" }
+String Soil_Down "Останній downlink [%s]" { channel="mqtt:topic:local:soil:down" }
+String Soil_Alert "Тривога [%s]" (gAlert)
+Location Soil_Location "Координати [%s]"
+Number Soil_RSSI "Датчик ґрунту: RSSI [%.0f dBm]" (gHistory, gRSSI)
+Number Soil_SNR "Датчик ґрунту: SNR [%.1f dB]" (gHistory, gSNR)
+Number Soil_SF "Датчик ґрунту: Spreading Factor [SF%.0f]" (gHistory, gSF)
+Number Soil_DR "Data Rate [DR%.0f]" (gHistory)
+Number Soil_TxPower "Потужність TX [%.0f dBm]"
+Number Soil_Airtime "Час в ефірі [%.1f мс]"
+Number Soil_Battery "Батарея [%.2f В]" (gHistory)
+Number Soil_FCnt "Номер кадру [%.0f]"
+String Soil_Time "Час (UTC) [%s]"
+Number Soil_Moisture "Вологість ґрунту [%.1f %%]" (gHistory)
+Number Soil_SoilTemp "Температура ґрунту [%.1f °C]" (gHistory)
+
+Number LNS_Uplinks "Прийнято uplink [%.0f]" { channel="http:url:lns:uplinks" }
+Number LNS_Loss "Втрати пакетів [%.1f %%]" { channel="http:url:lns:loss" }
+Number LNS_Online "Пристроїв онлайн [%.0f]" { channel="http:url:lns:online" }
+String LNS_Command "Керування" { channel="http:url:lns:command", autoupdate="false" }

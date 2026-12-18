@@ -1,0 +1,81 @@
+config:
+  label: LoRaWAN Gauges
+blocks:
+  - component: oh-block
+    slots:
+      default:
+        - component: oh-grid-row
+          slots:
+            default:
+              - component: oh-grid-col
+                config: { width: "50", medium: "25" }
+                slots:
+                  default:
+                    - component: oh-gauge-card
+                      config: { item: Env_RSSI, title: "Датчик клімату: RSSI", min: -140, max: -60, type: semicircle, labelText: "dBm" }
+              - component: oh-grid-col
+                config: { width: "50", medium: "25" }
+                slots:
+                  default:
+                    - component: oh-gauge-card
+                      config: { item: Gps_RSSI, title: "GPS-трекер: RSSI", min: -140, max: -60, type: semicircle, labelText: "dBm" }
+              - component: oh-grid-col
+                config: { width: "50", medium: "25" }
+                slots:
+                  default:
+                    - component: oh-gauge-card
+                      config: { item: Water_RSSI, title: "Лічильник води: RSSI", min: -140, max: -60, type: semicircle, labelText: "dBm" }
+              - component: oh-grid-col
+                config: { width: "50", medium: "25" }
+                slots:
+                  default:
+                    - component: oh-gauge-card
+                      config: { item: Soil_RSSI, title: "Датчик ґрунту: RSSI", min: -140, max: -60, type: semicircle, labelText: "dBm" }
+              - component: oh-grid-col
+                config: { width: "50", medium: "25" }
+                slots:
+                  default:
+                    - component: oh-gauge-card
+                      config: { item: Env_SNR, title: "Датчик клімату: SNR", min: -20, max: 10, type: semicircle, labelText: "dB" }
+              - component: oh-grid-col
+                config: { width: "50", medium: "25" }
+                slots:
+                  default:
+                    - component: oh-gauge-card
+                      config: { item: Gps_SNR, title: "GPS-трекер: SNR", min: -20, max: 10, type: semicircle, labelText: "dB" }
+              - component: oh-grid-col
+                config: { width: "50", medium: "25" }
+                slots:
+                  default:
+                    - component: oh-gauge-card
+                      config: { item: Water_SNR, title: "Лічильник води: SNR", min: -20, max: 10, type: semicircle, labelText: "dB" }
+              - component: oh-grid-col
+                config: { width: "50", medium: "25" }
+                slots:
+                  default:
+                    - component: oh-gauge-card
+                      config: { item: Soil_SNR, title: "Датчик ґрунту: SNR", min: -20, max: 10, type: semicircle, labelText: "dB" }
+              - component: oh-grid-col
+                config: { width: "50", medium: "25" }
+                slots:
+                  default:
+                    - component: oh-gauge-card
+                      config: { item: Env_Temperature, title: "Температура", min: 0, max: 40, type: semicircle, labelText: "°C" }
+              - component: oh-grid-col
+                config: { width: "50", medium: "25" }
+                slots:
+                  default:
+                    - component: oh-gauge-card
+                      config: { item: Env_Humidity, title: "Вологість", min: 0, max: 100, type: semicircle, labelText: "%" }
+              - component: oh-grid-col
+                config: { width: "50", medium: "25" }
+                slots:
+                  default:
+                    - component: oh-gauge-card
+                      config: { item: Soil_Moisture, title: "Ґрунт", min: 0, max: 100, type: semicircle, labelText: "%" }
+              - component: oh-grid-col
+                config: { width: "50", medium: "25" }
+                slots:
+                  default:
+                    - component: oh-gauge-card
+                      config: { item: Gps_Speed, title: "Швидкість", min: 0, max: 80, type: semicircle, labelText: "км/год" }

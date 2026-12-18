@@ -1,0 +1,83 @@
+// Згенеровано generate.js
+val EUI = newHashMap("Env" -> "a84041000000e001", "Gps" -> "a84041000000e002", "Water" -> "a84041000000e003", "Soil" -> "a84041000000e004")
+
+val raise = [ String p, String eui, String text |
+    val message = p + ": " + text
+    postUpdate(p + "_Alert", message)
+    postUpdate("Alert_Last", message)
+    logWarn("lorawan", message)
+    getActions("mqtt", "mqtt:broker:local").publishMQTT("lorawan/" + eui + "/alert", message, false)
+]
+
+rule "LoRaWAN: обробка uplink"
+when
+    Member of gRaw received update
+then
+    val json = triggeringItem.state.toString
+    if (!json.startsWith("{")) return;
+    val p = triggeringItem.name.split("_").get(0)
+    val eui = EUI.get(p)
+    val type = transform("JSONPATH", "$.type", json)
+
+        postUpdate(p + "_RSSI", transform("JSONPATH", "$.rssi", json))
+        postUpdate(p + "_SNR", transform("JSONPATH", "$.snr", json))
+        postUpdate(p + "_SF", transform("JSONPATH", "$.sf", json))
+        postUpdate(p + "_DR", transform("JSONPATH", "$.dr", json))
+        postUpdate(p + "_TxPower", transform("JSONPATH", "$.txPower", json))
+        postUpdate(p + "_Airtime", transform("JSONPATH", "$.airtimeMs", json))
+        postUpdate(p + "_Battery", transform("JSONPATH", "$.battery", json))
+        postUpdate(p + "_FCnt", transform("JSONPATH", "$.fCnt", json))
+        postUpdate(p + "_Time", transform("JSONPATH", "$.timestamp", json))
+    if (type == "environment") {
+        postUpdate(p + "_Temperature", transform("JSONPATH", "$.temperature", json))
+        postUpdate(p + "_Humidity", transform("JSONPATH", "$.humidity", json))
+    }
+    if (type == "gps-tracker") {
+        postUpdate(p + "_Speed", transform("JSONPATH", "$.speed", json))
+    }
+    if (type == "water-meter") {
+        postUpdate(p + "_Volume", transform("JSONPATH", "$.volume", json))
+        postUpdate(p + "_Leak", transform("JSONPATH", "$.leak", json))
+    }
+    if (type == "soil") {
+        postUpdate(p + "_Moisture", transform("JSONPATH", "$.moisture", json))
+        postUpdate(p + "_SoilTemp", transform("JSONPATH", "$.soilTemp", json))
+    }
+    postUpdate(p + "_Location", transform("JSONPATH", "$.lat", json) + "," + transform("JSONPATH", "$.lon", json))
+
+    // Публікація нормалізованих даних назад у MQTT
+    getActions("mqtt", "mqtt:broker:local").publishMQTT("lorawan/" + eui + "/normalized", json, true)
+
+    // Тривоги
+    val problems = newArrayList()
+    val battery = Double::parseDouble(transform("JSONPATH", "$.battery", json))
+    val snr = Double::parseDouble(transform("JSONPATH", "$.snr", json))
+    val sf = Double::parseDouble(transform("JSONPATH", "$.sf", json))
+    if (battery < 3.3) problems.add("низький заряд батареї")
+    if (snr < (-7.5 - (sf - 7) * 2.5) + 3) problems.add("слабкий сигнал")
+    if (type == "environment") {
+        if (Double::parseDouble(transform("JSONPATH", "$.temperature", json)) > 30) problems.add("висока температура")
+    }
+    if (type == "water-meter") {
+        if (transform("JSONPATH", "$.leak", json) == "ON") problems.add("протікання води")
+    }
+    if (type == "soil") {
+        if (Double::parseDouble(transform("JSONPATH", "$.moisture", json)) < 20) problems.add("сухий ґрунт")
+    }
+
+    val text = if (problems.empty) "норма" else problems.join(", ")
+    val previous = gAlert.members.findFirst[ name == p + "_Alert" ].state.toString
+    if (problems.empty) {
+        postUpdate(p + "_Alert", text)
+    } else if (previous != p + ": " + text) {
+        raise.apply(p, eui, text)
+    }
+end
+
+rule "LoRaWAN: пристрій offline (Last Will)"
+when
+    Member of gStatus changed to "offline"
+then
+    val p = triggeringItem.name.split("_").get(0)
+    raise.apply(p, EUI.get(p), "пристрій OFFLINE")
+end

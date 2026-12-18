@@ -1,0 +1,42 @@
+Bridge mqtt:broker:local "Mosquitto" [ host="mosquitto", port=1883, secure=false, clientID="openhab-lorawan" ] {
+    Thing topic gateway "Gateway" {
+    Channels:
+        Type string : status [ stateTopic="lorawan/gateway/status" ]
+    }
+    Thing topic env "Датчик клімату" {
+    Channels:
+        Type string : uplink [ stateTopic="lorawan/a84041000000e001/up", transformationPattern="JS:decode.js" ]
+        Type string : status [ stateTopic="lorawan/a84041000000e001/status" ]
+        Type string : adr [ stateTopic="lorawan/a84041000000e001/adr" ]
+        Type string : down [ stateTopic="lorawan/a84041000000e001/down/sent" ]
+    }
+    Thing topic gps "GPS-трекер" {
+    Channels:
+        Type string : uplink [ stateTopic="lorawan/a84041000000e002/up", transformationPattern="JS:decode.js" ]
+        Type string : status [ stateTopic="lorawan/a84041000000e002/status" ]
+        Type string : adr [ stateTopic="lorawan/a84041000000e002/adr" ]
+        Type string : down [ stateTopic="lorawan/a84041000000e002/down/sent" ]
+    }
+    Thing topic water "Лічильник води" {
+    Channels:
+        Type string : uplink [ stateTopic="lorawan/a84041000000e003/up", transformationPattern="JS:decode.js" ]
+        Type string : status [ stateTopic="lorawan/a84041000000e003/status" ]
+        Type string : adr [ stateTopic="lorawan/a84041000000e003/adr" ]
+        Type string : down [ stateTopic="lorawan/a84041000000e003/down/sent" ]
+    }
+    Thing topic soil "Датчик ґрунту" {
+    Channels:
+        Type string : uplink [ stateTopic="lorawan/a84041000000e004/up", transformationPattern="JS:decode.js" ]
+        Type string : status [ stateTopic="lorawan/a84041000000e004/status" ]
+        Type string : adr [ stateTopic="lorawan/a84041000000e004/adr" ]
+        Type string : down [ stateTopic="lorawan/a84041000000e004/down/sent" ]
+    }
+}
+
+Thing http:url:lns "LoRaWAN NS HTTP API" [ baseURL="http://simulator:3000/api", refresh=10 ] {
+    Channels:
+        Type number : uplinks [ stateExtension="/stats", stateTransformation="JSONPATH:$.totalUplinks", mode="READONLY" ]
+        Type number : loss [ stateExtension="/stats", stateTransformation="JSONPATH:$.lossPercent", mode="READONLY" ]
+        Type number : online [ stateExtension="/stats", stateTransformation="JSONPATH:$.onlineDevices", mode="READONLY" ]
+        Type string : command [ commandExtension="/command", commandMethod="POST", mode="WRITEONLY" ]
+}

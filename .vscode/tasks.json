@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "LoRaWAN: запустити", "type": "shell", "command": "docker compose up -d --build", "problemMatcher": [] },
+    { "label": "LoRaWAN: логи емулятора", "type": "shell", "command": "docker compose logs -f simulator", "problemMatcher": [] },
+    { "label": "LoRaWAN: MQTT монітор", "type": "shell", "command": "docker compose exec mosquitto mosquitto_sub -t \"lorawan/#\" -v", "problemMatcher": [] },
+    { "label": "LoRaWAN: зупинити", "type": "shell", "command": "docker compose down", "problemMatcher": [] }
+  ]
+}

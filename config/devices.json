@@ -1,0 +1,9 @@
+{
+  "gateway": { "gatewayId": "b827ebfffe000001", "name": "GW-Campus", "lat": 50.4501, "lon": 30.5234 },
+  "devices": [
+    { "devEUI": "a84041000000e001", "prefix": "Env",   "name": "Датчик клімату",  "type": "environment", "fPort": 1, "sf": 7,  "distanceM": 400,  "intervalSec": 6,  "lat": 50.4520, "lon": 30.5260, "room": "Корпус А" },
+    { "devEUI": "a84041000000e002", "prefix": "Gps",   "name": "GPS-трекер",      "type": "gps-tracker", "fPort": 2, "sf": 9,  "distanceM": 1500, "intervalSec": 8,  "lat": 50.4580, "lon": 30.5400, "room": "Транспорт" },
+    { "devEUI": "a84041000000e003", "prefix": "Water", "name": "Лічильник води",  "type": "water-meter", "fPort": 3, "sf": 10, "distanceM": 2300, "intervalSec": 10, "lat": 50.4350, "lon": 30.5050, "room": "Підвал" },
+    { "devEUI": "a84041000000e004", "prefix": "Soil",  "name": "Датчик ґрунту",   "type": "soil",        "fPort": 4, "sf": 12, "distanceM": 900,  "intervalSec": 12, "lat": 50.4465, "lon": 30.5130, "room": "Теплиця" }
+  ]
+}

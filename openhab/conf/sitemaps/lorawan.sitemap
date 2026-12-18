@@ -1,0 +1,136 @@
+sitemap lorawan label="LoRaWAN Dashboard" {
+    Frame label="Огляд мережі" {
+        Text item=Gateway_Status icon="network"
+        Text item=LNS_Online
+        Text item=LNS_Uplinks
+        Text item=LNS_Loss
+        Text item=Alert_Last icon="error" valuecolor=[Alert_Last!="NULL"="red"]
+    }
+    Frame label="Пристрої" {
+        Text item=Env_Status icon="network" valuecolor=[Env_Status=="online"="green", Env_Status=="offline"="red"] {
+            Frame label="Тривоги" {
+                Text item=Env_Alert valuecolor=[Env_Alert!="норма"="orange"]
+            }
+            Frame label="Дані" {
+                Text item=Env_Temperature
+                Text item=Env_Humidity
+                Text item=Env_Battery
+                Text item=Env_Time
+                Mapview item=Env_Location height=6
+            }
+            Frame label="Радіоканал" {
+                Text item=Env_RSSI
+                Text item=Env_SNR valuecolor=[Env_SNR<-10="red", Env_SNR<0="orange", Env_SNR>=0="green"]
+                Text item=Env_SF
+                Text item=Env_DR
+                Text item=Env_TxPower
+                Text item=Env_Airtime
+                Text item=Env_FCnt
+                Text item=Env_ADR
+                Text item=Env_Down
+            }
+            Frame label="Керування" {
+                Switch item=LNS_Command label="Зв'язок" mappings=["toggle:a84041000000e001"="Вимк./увімк."]
+                Switch item=LNS_Command label="Downlink" mappings=["downlink:a84041000000e001:01FF"="Надіслати 01FF"]
+            }
+        }
+        Text item=Gps_Status icon="network" valuecolor=[Gps_Status=="online"="green", Gps_Status=="offline"="red"] {
+            Frame label="Тривоги" {
+                Text item=Gps_Alert valuecolor=[Gps_Alert!="норма"="orange"]
+            }
+            Frame label="Дані" {
+                Text item=Gps_Speed
+                Text item=Gps_Battery
+                Text item=Gps_Time
+                Mapview item=Gps_Location height=6
+            }
+            Frame label="Радіоканал" {
+                Text item=Gps_RSSI
+                Text item=Gps_SNR valuecolor=[Gps_SNR<-10="red", Gps_SNR<0="orange", Gps_SNR>=0="green"]
+                Text item=Gps_SF
+                Text item=Gps_DR
+                Text item=Gps_TxPower
+                Text item=Gps_Airtime
+                Text item=Gps_FCnt
+                Text item=Gps_ADR
+                Text item=Gps_Down
+            }
+            Frame label="Керування" {
+                Switch item=LNS_Command label="Зв'язок" mappings=["toggle:a84041000000e002"="Вимк./увімк."]
+                Switch item=LNS_Command label="Downlink" mappings=["downlink:a84041000000e002:01FF"="Надіслати 01FF"]
+            }
+        }
+        Text item=Water_Status icon="network" valuecolor=[Water_Status=="online"="green", Water_Status=="offline"="red"] {
+            Frame label="Тривоги" {
+                Text item=Water_Alert valuecolor=[Water_Alert!="норма"="orange"]
+            }
+            Frame label="Дані" {
+                Text item=Water_Volume
+                Text item=Water_Leak
+                Text item=Water_Battery
+                Text item=Water_Time
+                Mapview item=Water_Location height=6
+            }
+            Frame label="Радіоканал" {
+                Text item=Water_RSSI
+                Text item=Water_SNR valuecolor=[Water_SNR<-10="red", Water_SNR<0="orange", Water_SNR>=0="green"]
+                Text item=Water_SF
+                Text item=Water_DR
+                Text item=Water_TxPower
+                Text item=Water_Airtime
+                Text item=Water_FCnt
+                Text item=Water_ADR
+                Text item=Water_Down
+            }
+            Frame label="Керування" {
+                Switch item=LNS_Command label="Зв'язок" mappings=["toggle:a84041000000e003"="Вимк./увімк."]
+                Switch item=LNS_Command label="Downlink" mappings=["downlink:a84041000000e003:01FF"="Надіслати 01FF"]
+                Switch item=LNS_Command label="Аварія" mappings=["leak:a84041000000e003"="Протікання"]
+            }
+        }
+        Text item=Soil_Status icon="network" valuecolor=[Soil_Status=="online"="green", Soil_Status=="offline"="red"] {
+            Frame label="Тривоги" {
+                Text item=Soil_Alert valuecolor=[Soil_Alert!="норма"="orange"]
+            }
+            Frame label="Дані" {
+                Text item=Soil_Moisture
+                Text item=Soil_SoilTemp
+                Text item=Soil_Battery
+                Text item=Soil_Time
+                Mapview item=Soil_Location height=6
+            }
+            Frame label="Радіоканал" {
+                Text item=Soil_RSSI
+                Text item=Soil_SNR valuecolor=[Soil_SNR<-10="red", Soil_SNR<0="orange", Soil_SNR>=0="green"]
+                Text item=Soil_SF
+                Text item=Soil_DR
+                Text item=Soil_TxPower
+                Text item=Soil_Airtime
+                Text item=Soil_FCnt
+                Text item=Soil_ADR
+                Text item=Soil_Down
+            }
+            Frame label="Керування" {
+                Switch item=LNS_Command label="Зв'язок" mappings=["toggle:a84041000000e004"="Вимк./увімк."]
+                Switch item=LNS_Command label="Downlink" mappings=["downlink:a84041000000e004:01FF"="Надіслати 01FF"]
+            }
+        }
+    }
+    Frame label="Якість сигналу та Data Rate" {
+        Text label="Графік: RSSI, dBm" icon="line" {
+            Frame label="RSSI, dBm" {
+                Chart item=gRSSI period=h refresh=10000 legend=true
+            }
+        }
+        Text label="Графік: SNR, dB" icon="line" {
+            Frame label="SNR, dB" {
+                Chart item=gSNR period=h refresh=10000 legend=true
+            }
+        }
+        Text label="Графік: Spreading Factor" icon="line" {
+            Frame label="Spreading Factor" {
+                Chart item=gSF period=h refresh=10000 legend=true
+            }
+        }
+    }
+}

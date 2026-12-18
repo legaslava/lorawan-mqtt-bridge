@@ -1,0 +1,3 @@
+{ "name": "lorawan-ns-emulator", "version": "1.0.0", "private": true,
+  "scripts": { "start": "node src/index.js" },
+  "dependencies": { "mqtt": "^5.10.0" } }

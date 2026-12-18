@@ -1,0 +1,31 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  simulator:
+    build: ./simulator
+    ports: [ "127.0.0.1:3000:3000" ]
+    environment:
+      MQTT_URL: mqtt://mosquitto:1883
+    volumes:
+      - ./config:/app/config:ro
+    depends_on: [ mosquitto ]
+    restart: unless-stopped
+
+  openhab:
+    image: openhab/openhab:4.3.5
+    ports: [ "127.0.0.1:8080:8080" ]
+    environment:
+      EXTRA_JAVA_OPTS: "-Duser.timezone=Europe/Kyiv"
+    volumes:
+      - ./openhab/conf:/openhab/conf
+      - openhab_userdata:/openhab/userdata
+      - openhab_addons:/openhab/addons
+    depends_on: [ mosquitto, simulator ]
+    restart: unless-stopped
+
+volumes:
+  openhab_userdata:
+  openhab_addons:
